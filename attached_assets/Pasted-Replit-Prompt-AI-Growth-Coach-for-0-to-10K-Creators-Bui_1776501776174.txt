@@ -1,0 +1,519 @@
+Replit Prompt: AI Growth Coach for 0-to-10K Creators
+
+Build a full-stack web application called "TenK" — an AI-powered growth coach that helps early-stage creators navigate the 0-to-10K follower journey with personalized milestones, weekly experiments, and progress tracking.
+
+Tech Stack
+• Frontend: React with TypeScript
+• Styling: Tailwind CSS with custom purple theme
+• Backend: Node.js with Express
+• Database: SQLite with Prisma ORM
+• AI Integration: OpenAI API for personalized coaching
+• Charts: Recharts for progress visualization
+• Authentication: Simple email-based auth with JWT
+
+Color Theme
+
+``javascript
+// Tailwind config extension
+colors: {
+  purple: {
+    50: '#faf5ff',   // Lightest pastel
+    100: '#f3e8ff',  // Light pastel background
+    200: '#e9d5ff',  // Pastel accent
+    300: '#d8b4fe',  // Soft purple
+    400: '#c084fc',  // Medium purple
+    500: '#a855f7',  // Primary purple
+    600: '#9333ea',  // Strong purple
+    700: '#7e22ce',  // Deep purple
+    800: '#6b21a8',  // Dark purple
+    900: '#581c87',  // Darkest purple
+    950: '#3b0764',  // Near black purple
+  },
+  dark: {
+    bg: '#0f0a19',       // Dark mode background
+    card: '#1a1025',     // Card background
+    border: '#2d1f42',   // Border color
+  }
+}
+`
+
+Core Features & Pages
+Landing Page (/)
+
+Hero Section:
+• Headline: "Stop Guessing. Start Growing."
+• Subhead: "The AI coach that turns your 0-to-10K journey into a game you can actually win."
+• Animated progress bar showing 0 → 10K with milestone markers
+• CTA button: "Start Your Journey — Free"
+• Social proof: "Join 2,400+ creators who stopped wandering in the dark"
+
+Problem Section:
+• Stats displayed as animated counters: "80% quit before 10K", "Average: 6-14 months to 10K"
+• Visual comparison: "Without TenK" (dark tunnel illustration) vs "With TenK" (lit path with milestones)
+
+Feature Preview Cards:
+• Personalized roadmap
+• Weekly experiments
+• Niche-specific benchmarks
+• Pivot signals
+
+Design Notes:
+• Dark mode by default with purple gradient accents
+• Glassmorphism cards with subtle purple glow
+• Smooth scroll animations
+• Floating particles or subtle grid background in purple tones
+
+Onboarding Flow (/onboarding)
+
+Multi-step form with progress indicator:
+
+Step 1 — Platform Selection:
+• Large clickable cards for Instagram, YouTube, TikTok
+• Each card shows platform icon and monetization threshold (e.g., "Instagram: 10K followers")
+
+Step 2 — Niche Selection:
+• Searchable grid of niche categories with icons
+• Categories: Tech, Cooking, Fitness, Fashion, Finance, Gaming, Education, Lifestyle, Art, Music, Comedy, Travel, Other
+• "Other" option with text input
+
+Step 3 — Current Stats:
+• Current follower/subscriber count (number input with slider)
+• How long have you been creating? (dropdown: <1 month, 1-3 months, 3-6 months, 6-12 months, 1+ year)
+• Current posting frequency (dropdown: Daily, 3-5x/week, 1-2x/week, Inconsistent)
+
+Step 4 — Content Types:
+• Multi-select checkboxes for content formats
+• Instagram: Reels, Carousels, Static Posts, Stories
+• YouTube: Shorts, Long-form, Live
+• TikTok: Videos, Lives
+
+Step 5 — Goals:
+• Target follower count (default 10K, adjustable)
+• Target timeline (dropdown: 3 months, 6 months, 9 months, 12 months)
+• Primary goal: Monetization, Brand deals, Community building, Personal brand
+
+Design Notes:
+• Each step on its own card with smooth slide transitions
+• Progress bar at top showing completion
+• Purple gradient background that shifts slightly with each step
+• Back/Next buttons with loading states
+
+Dashboard (/dashboard)
+
+Main layout with sidebar navigation
+
+Top Stats Bar:
+• Current followers (large number with platform icon)
+• Days on TenK
+• Current growth rate (% with up/down arrow)
+• Days until projected 10K
+
+Road to 10K Progress Section:
+• Large horizontal progress bar styled like a game progress UI
+• Milestone markers at key points: 100, 500, 1K, 2.5K, 5K, 7.5K, 10K
+• Current position highlighted with glow effect
+• Completed milestones show checkmarks and unlock badges
+• Next milestone shows "Unlock at X followers: [reward/insight]"
+• Hover states show what unlocks at each milestone
+
+Weekly Experiment Card:
+• Current week's experiment with clear instructions
+• Example: "🧪 This Week's Experiment: Post a Reel with a controversial take on [their niche]. Polarizing content gets 3x more engagement in your niche."
+• Checkbox to mark as completed
+• Results input field (reach, likes, comments, saves)
+• "Generate New Experiment" button
+
+Growth Chart:
+• Line chart showing follower growth over time
+• Projected growth line (dotted) extending to 10K
+• Benchmark comparison line showing average for their niche
+• Toggle between: 7 days, 30 days, 90 days, All time
+
+Recent Performance Panel:
+• Last 5 posts with metrics
+• Color-coded performance: green (above average), yellow (average), red (below average)
+• Quick insight per post: "This carousel performed 40% above your average"
+
+Pivot Signals Section:
+• AI-generated insights based on performance data
+• Example: "📊 Your Reels average 2,400 reach vs 200 for carousels. Recommendation: Shift to 80% Reels content."
+• Confidence indicator for each recommendation
+
+Upcoming Milestones Panel:
+• Next 3 milestones with estimated dates
+• What unlocks at each (new analytics, features, achievements)
+
+Design Notes:
+• Dark card-based layout with purple gradient accents
+• Progress bar should feel game-like with subtle animations
+• Cards have hover lift effects and purple glow on focus
+• Use purple-to-pink gradients for CTAs and highlights
+
+Roadmap Page (/roadmap)
+
+Full Road to 10K Visualization:
+• Vertical timeline/path visualization (like a game map)
+• Each milestone is a "checkpoint" with:
+  - Follower count threshold
+  - Estimated date to reach
+  - What unlocks (monetization features, analytics, badge)
+  - Key strategy shift recommended at this stage
+  - Completed/current/upcoming status
+
+Milestone Details (expandable):
+• 0-100: "Foundation Phase" — Focus on finding your voice
+• 100-500: "Early Traction" — Identify what resonates
+• 500-1K: "Growth Mode" — Double down on winners
+• 1K-2.5K: "Momentum Building" — Consistency compounds
+• 2.5K-5K: "Niche Authority" — You're becoming known
+• 5K-7.5K: "Pre-Monetization" — Brands start noticing
+• 7.5K-10K: "Final Push" — Optimize for the threshold
+• 10K+: "Monetization Unlocked" 🎉
+
+Phase-Specific Strategies:
+• Each phase shows recommended content mix
+• Posting frequency guidance
+• Focus areas (engagement vs reach vs followers)
+
+Design Notes:
+• Winding path visual with checkpoint nodes
+• Glowing current position
+• Locked/unlocked visual states
+• Parallax scroll effect as user moves through the roadmap
+
+Experiments Page (/experiments)
+
+Experiment Library:
+• Grid of experiment cards organized by category
+• Categories: Hooks, Formats, Posting Times, Engagement, Collaborations, Trends
+
+Each Experiment Card:
+• Title and description
+• Difficulty level (Beginner, Intermediate, Advanced)
+• Expected impact (Low, Medium, High)
+• Time to implement
+• Niche relevance tags
+• "Start Experiment" button
+
+Active Experiments Section:
+• Currently running experiments with progress
+• Due date / time remaining
+• Results logging form
+
+Completed Experiments:
+• History of past experiments
+• Results and learnings
+• "Repeat" button for successful ones
+
+AI Experiment Generator:
+• Button to generate personalized experiment based on current performance
+• AI analyzes recent content and suggests specific experiment
+• Explains reasoning behind suggestion
+
+Design Notes:
+• Card grid with filter/sort options
+• Color-coded by impact level (purple shades)
+• Completion celebrations with confetti
+
+Analytics Page (/analytics)
+
+Performance Overview:
+• Key metrics cards: Avg reach, Avg engagement rate, Best posting time, Top content type
+• Trend arrows showing week-over-week change
+
+Content Performance Table:
+• All posts with sortable columns
+• Metrics: Date, Type, Reach, Likes, Comments, Saves, Shares
+• Performance score (calculated)
+• Click to see AI analysis
+
+Content Type Breakdown:
+• Pie/donut chart showing content mix
+• Bar chart comparing average performance by type
+• Clear recommendation based on data
+
+Posting Pattern Analysis:
+• Heatmap showing best days/times
+• Current posting pattern vs optimal
+
+Growth Velocity:
+• Followers gained per week chart
+• Comparison to niche benchmarks
+• Projected vs actual growth
+
+Design Notes:
+• Clean data visualization with purple color palette
+• Interactive charts with hover states
+• Export data option
+
+AI Coach Chat (/coach)
+
+Chat Interface:
+• Full-page chat UI
+• Message history with AI coach
+• Suggested quick questions: "Why is my growth slow?", "Should I pivot niches?", "What should I post next?"
+
+Coach Personality:
+• Encouraging but direct
+• References user's actual data
+• Gives specific, actionable advice
+• Uses niche-specific knowledge
+
+Context-Aware Responses:
+• AI has access to user's stats, experiments, content performance
+• Personalized advice based on actual data
+• Can analyze specific posts if user shares links
+
+Design Notes:
+• Clean chat bubbles with purple accent for AI
+• Typing indicator animation
+• Quick action buttons for common queries
+
+Settings Page (/settings)
+
+Profile Settings:
+• Update niche, platform, goals
+• Connect social accounts (future: API integration)
+• Update current follower count manually
+
+Notification Preferences:
+• Weekly progress email
+• Experiment reminders
+• Milestone celebrations
+
+Benchmark Preferences:
+• Compare to: All creators, Same niche, Same platform, Custom cohort
+
+Data Management:
+• Export data
+• Delete account
+
+Database Schema
+
+`prisma
+model User {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  createdAt       DateTime @default(now())
+  
+  // Profile
+  platform        String   // instagram, youtube, tiktok
+  niche           String
+  currentFollowers Int
+  targetFollowers Int      @default(10000)
+  targetDate      DateTime?
+  postingFrequency String
+  contentTypes    String   // JSON array
+  creatingDuration String
+  
+  // Relations
+  followerLogs    FollowerLog[]
+  experiments     Experiment[]
+  posts           Post[]
+  chatMessages    ChatMessage[]
+}
+
+model FollowerLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  count     Int
+  date      DateTime @default(now())
+}
+
+model Experiment {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  description String
+  category    String
+  status      String   // active, completed, skipped
+  startDate   DateTime @default(now())
+  endDate     DateTime?
+  results     String?  // JSON with metrics
+  learnings   String?
+}
+
+model Post {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  platform    String
+  type        String   // reel, carousel, static, etc.
+  postedAt    DateTime
+  reach       Int?
+  likes       Int?
+  comments    Int?
+  saves       Int?
+  shares      Int?
+  url         String?
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String   // user, assistant
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model NicheBenchmark {
+  id              String @id @default(uuid())
+  niche           String
+  platform        String
+  avgGrowthRate   Float  // % per month
+  avgTimeToTenK   Int    // days
+  topContentType  String
+  optimalFrequency String
+}
+`
+
+API Endpoints
+
+`
+POST /api/auth/signup
+POST /api/auth/login
+GET  /api/auth/me
+
+POST /api/onboarding
+GET  /api/user/profile
+PUT  /api/user/profile
+
+GET  /api/dashboard
+GET  /api/dashboard/progress
+GET  /api/dashboard/experiment
+
+GET  /api/roadmap
+GET  /api/roadmap/milestones
+
+GET  /api/experiments
+POST /api/experiments
+PUT  /api/experiments/:id
+GET  /api/experiments/generate
+
+GET  /api/analytics
+GET  /api/analytics/posts
+POST /api/analytics/posts
+GET  /api/analytics/benchmarks
+
+POST /api/coach/chat
+GET  /api/coach/history
+
+GET  /api/benchmarks/:niche/:platform
+
+POST /api/followers/log
+GET  /api/followers/history
+`
+
+AI Prompts (Backend)
+
+Roadmap Generator:
+`
+Given a creator with:
+• Platform: {platform}
+• Niche: {niche}
+• Current followers: {count}
+• Target: 10K in {months} months
+• Posting frequency: {frequency}
+• Content types: {types}
+
+Generate a personalized growth roadmap with:
+Weekly milestones for the first month
+Monthly milestones thereafter
+Specific strategies for each phase
+Niche-specific benchmarks and expectations
+Content mix recommendations per phase
+
+Consider that {niche} creators on {platform} typically grow at {benchmarkrate} per month.
+`
+
+Experiment Generator:
+`
+Based on this creator's recent performance:
+• Platform: {platform}
+• Niche: {niche}
+• Last 5 posts performance: {postdata}
+• Current bottleneck: {identifiedissue}
+
+Generate ONE specific experiment they should run this week:
+Clear action to take
+Why this will help (based on their data)
+How to measure success
+Expected improvement range
+
+Be specific to their niche. Generic advice fails.
+`
+
+Pivot Signal Analyzer:
+`
+Analyze this creator's content performance:
+{performancedata}
+
+Identify:
+Top performing content type and why
+Underperforming content types
+Specific pivot recommendation with percentages
+Confidence level in this recommendation
+What metrics to watch after pivoting
+``
+
+UI Components
+
+ProgressRing: Circular progress indicator with milestone markers
+MilestoneCard: Checkpoint card with status, unlock info, date
+ExperimentCard: Experiment display with start/complete actions
+StatCard: Metric display with trend indicator
+GrowthChart: Line chart with projections and benchmarks
+ChatBubble: Message bubble for AI coach
+GlowButton: CTA button with purple glow effect
+GlassCard: Glassmorphism card component
+
+Animations
+• Progress bar fills with purple gradient animation
+• Milestone unlocks trigger confetti burst
+• Cards have subtle hover lift (translateY -4px)
+• Page transitions use fade + slide
+• Numbers count up when entering viewport
+• Glowing pulse on current milestone
+• Skeleton loaders for data fetching
+
+Responsive Breakpoints
+• Mobile: < 640px (single column, bottom nav)
+• Tablet: 640px - 1024px (sidebar collapsible)
+• Desktop: > 1024px (full sidebar, multi-column)
+
+Mobile-specific:
+• Bottom navigation bar
+• Swipeable cards
+• Collapsible sections
+• Full-width charts
+• Sticky headers
+
+Key UX Details
+First-time experience: After onboarding, immediately show the generated roadmap with a celebration animation. User should feel "this was made for me."
+
+Empty states: Every page has helpful empty states with CTAs. Never show blank screens.
+
+Loading states: Purple shimmer skeletons that feel premium.
+
+Error handling: Friendly error messages with retry options. Never technical jargon.
+
+Offline support: Cache dashboard data. Show "last updated" timestamp.
+
+Micro-interactions: Button clicks, toggles, and completions all have subtle feedback.
+
+Launch Checklist
+• [ ] Landing page with signup
+• [ ] Onboarding flow (5 steps)
+• [ ] Dashboard with progress bar
+• [ ] Roadmap visualization
+• [ ] Weekly experiment system
+• [ ] Basic analytics
+• [ ] AI coach chat
+• [ ] Mobile responsive
+• [ ] Dark mode (default)
+• [ ] Seed niche benchmarks data
+
+Build this as a production-ready application. Focus on the dashboard and roadmap as the core "wow" features. The progress bar visualization should feel like a game — creators should want to check it daily. Make the AI coaching genuinely useful by using their actual data, not generic advice.

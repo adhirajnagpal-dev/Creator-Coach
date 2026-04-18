@@ -3,20 +3,35 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: TenK - AI Growth Coach API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: user
+    description: User profile and onboarding
+  - name: dashboard
+    description: Dashboard data
+  - name: experiments
+    description: Growth experiments
+  - name: analytics
+    description: Analytics and performance
+  - name: roadmap
+    description: Roadmap and milestones
+  - name: coach
+    description: AI Coach chat
+  - name: followerLogs
+    description: Follower tracking logs
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +39,417 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: Create a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupBody"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /onboarding:
+    post:
+      operationId: completeOnboarding
+      tags: [user]
+      summary: Complete onboarding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OnboardingBody"
+      responses:
+        "200":
+          description: Onboarding completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /user/profile:
+    get:
+      operationId: getUserProfile
+      tags: [user]
+      summary: Get user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      operationId: updateUserProfile
+      tags: [user]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileBody"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get full dashboard data
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardData"
+
+  /dashboard/progress:
+    get:
+      operationId: getDashboardProgress
+      tags: [dashboard]
+      summary: Get progress towards 10K
+      responses:
+        "200":
+          description: Progress data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProgressData"
+
+  /dashboard/experiment:
+    get:
+      operationId: getCurrentExperiment
+      tags: [dashboard]
+      summary: Get this week's experiment
+      responses:
+        "200":
+          description: Current experiment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Experiment"
+
+  /dashboard/pivot-signals:
+    get:
+      operationId: getPivotSignals
+      tags: [dashboard]
+      summary: Get AI-generated pivot signals
+      responses:
+        "200":
+          description: Pivot signals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PivotSignal"
+
+  /follower-logs:
+    get:
+      operationId: getFollowerLogs
+      tags: [followerLogs]
+      summary: Get follower history
+      responses:
+        "200":
+          description: Follower log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FollowerLog"
+    post:
+      operationId: addFollowerLog
+      tags: [followerLogs]
+      summary: Log current follower count
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddFollowerLogBody"
+      responses:
+        "201":
+          description: Follower log created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FollowerLog"
+
+  /experiments:
+    get:
+      operationId: getExperiments
+      tags: [experiments]
+      summary: Get all experiments
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, completed, skipped]
+      responses:
+        "200":
+          description: List of experiments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Experiment"
+    post:
+      operationId: createExperiment
+      tags: [experiments]
+      summary: Create a new experiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExperimentBody"
+      responses:
+        "201":
+          description: Experiment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Experiment"
+
+  /experiments/generate:
+    get:
+      operationId: generateExperiment
+      tags: [experiments]
+      summary: AI-generate a personalized experiment
+      responses:
+        "200":
+          description: Generated experiment suggestion
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeneratedExperiment"
+
+  /experiments/{id}:
+    put:
+      operationId: updateExperiment
+      tags: [experiments]
+      summary: Update an experiment (complete, log results)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateExperimentBody"
+      responses:
+        "200":
+          description: Updated experiment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Experiment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /analytics:
+    get:
+      operationId: getAnalytics
+      tags: [analytics]
+      summary: Get analytics overview
+      responses:
+        "200":
+          description: Analytics overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsOverview"
+
+  /analytics/posts:
+    get:
+      operationId: getAnalyticsPosts
+      tags: [analytics]
+      summary: Get post performance data
+      responses:
+        "200":
+          description: Post analytics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: addPost
+      tags: [analytics]
+      summary: Add a post record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePostBody"
+      responses:
+        "201":
+          description: Post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /roadmap:
+    get:
+      operationId: getRoadmap
+      tags: [roadmap]
+      summary: Get full roadmap
+      responses:
+        "200":
+          description: Roadmap with milestones
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Roadmap"
+
+  /roadmap/milestones:
+    get:
+      operationId: getMilestones
+      tags: [roadmap]
+      summary: Get upcoming milestones
+      responses:
+        "200":
+          description: Milestones list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Milestone"
+
+  /coach/messages:
+    get:
+      operationId: getChatMessages
+      tags: [coach]
+      summary: Get chat history
+      responses:
+        "200":
+          description: Chat messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+    post:
+      operationId: sendChatMessage
+      tags: [coach]
+      summary: Send a message to the AI coach
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageBody"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessage"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +460,579 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required:
+        - success
+
+    SignupBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        name:
+          type: string
+      required:
+        - email
+        - password
+        - name
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+      required:
+        - user
+        - token
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        platform:
+          type: ["string", "null"]
+        niche:
+          type: ["string", "null"]
+        currentFollowers:
+          type: ["integer", "null"]
+        targetFollowers:
+          type: integer
+        postingFrequency:
+          type: ["string", "null"]
+        contentTypes:
+          type: ["string", "null"]
+        creatingDuration:
+          type: ["string", "null"]
+        primaryGoal:
+          type: ["string", "null"]
+        targetTimeline:
+          type: ["string", "null"]
+        onboardingCompleted:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - email
+        - name
+        - targetFollowers
+        - onboardingCompleted
+        - createdAt
+
+    OnboardingBody:
+      type: object
+      properties:
+        platform:
+          type: string
+        niche:
+          type: string
+        currentFollowers:
+          type: integer
+        targetFollowers:
+          type: integer
+        postingFrequency:
+          type: string
+        contentTypes:
+          type: string
+        creatingDuration:
+          type: string
+        primaryGoal:
+          type: string
+        targetTimeline:
+          type: string
+      required:
+        - platform
+        - niche
+        - currentFollowers
+        - postingFrequency
+        - contentTypes
+        - creatingDuration
+        - primaryGoal
+        - targetTimeline
+
+    UpdateProfileBody:
+      type: object
+      properties:
+        name:
+          type: string
+        platform:
+          type: string
+        niche:
+          type: string
+        currentFollowers:
+          type: integer
+        targetFollowers:
+          type: integer
+        postingFrequency:
+          type: string
+        contentTypes:
+          type: string
+        creatingDuration:
+          type: string
+        primaryGoal:
+          type: string
+        targetTimeline:
+          type: string
+
+    FollowerLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        count:
+          type: integer
+        date:
+          type: string
+      required:
+        - id
+        - userId
+        - count
+        - date
+
+    AddFollowerLogBody:
+      type: object
+      properties:
+        count:
+          type: integer
+      required:
+        - count
+
+    DashboardData:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        progress:
+          $ref: "#/components/schemas/ProgressData"
+        currentExperiment:
+          $ref: "#/components/schemas/Experiment"
+        pivotSignals:
+          type: array
+          items:
+            $ref: "#/components/schemas/PivotSignal"
+        followerHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/FollowerLog"
+        recentPosts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+        stats:
+          $ref: "#/components/schemas/DashboardStats"
+      required:
+        - user
+        - progress
+        - pivotSignals
+        - followerHistory
+        - recentPosts
+        - stats
+
+    DashboardStats:
+      type: object
+      properties:
+        daysOnTenK:
+          type: integer
+        growthRate:
+          type: number
+        projectedDaysTo10K:
+          type: ["integer", "null"]
+        totalExperiments:
+          type: integer
+        completedExperiments:
+          type: integer
+      required:
+        - daysOnTenK
+        - growthRate
+        - totalExperiments
+        - completedExperiments
+
+    ProgressData:
+      type: object
+      properties:
+        currentFollowers:
+          type: integer
+        targetFollowers:
+          type: integer
+        percentage:
+          type: number
+        currentMilestone:
+          $ref: "#/components/schemas/Milestone"
+        nextMilestone:
+          $ref: "#/components/schemas/Milestone"
+        completedMilestones:
+          type: array
+          items:
+            $ref: "#/components/schemas/Milestone"
+        upcomingMilestones:
+          type: array
+          items:
+            $ref: "#/components/schemas/Milestone"
+      required:
+        - currentFollowers
+        - targetFollowers
+        - percentage
+        - completedMilestones
+        - upcomingMilestones
+
+    Milestone:
+      type: object
+      properties:
+        id:
+          type: string
+        followerCount:
+          type: integer
+        label:
+          type: string
+        phase:
+          type: string
+        description:
+          type: string
+        strategies:
+          type: array
+          items:
+            type: string
+        unlocks:
+          type: string
+        status:
+          type: string
+          enum: [completed, current, upcoming]
+        estimatedDate:
+          type: ["string", "null"]
+      required:
+        - id
+        - followerCount
+        - label
+        - phase
+        - description
+        - strategies
+        - unlocks
+        - status
+
+    PivotSignal:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        insight:
+          type: string
+        recommendation:
+          type: string
+        confidence:
+          type: number
+        category:
+          type: string
+      required:
+        - id
+        - title
+        - insight
+        - recommendation
+        - confidence
+        - category
+
+    Experiment:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        difficulty:
+          type: string
+        expectedImpact:
+          type: string
+        timeToImplement:
+          type: string
+        status:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        results:
+          type: ["string", "null"]
+        learnings:
+          type: ["string", "null"]
+        aiReasoning:
+          type: ["string", "null"]
+      required:
+        - id
+        - userId
+        - title
+        - description
+        - category
+        - difficulty
+        - expectedImpact
+        - timeToImplement
+        - status
+        - startDate
+
+    CreateExperimentBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        difficulty:
+          type: string
+        expectedImpact:
+          type: string
+        timeToImplement:
+          type: string
+      required:
+        - title
+        - description
+        - category
+        - difficulty
+        - expectedImpact
+        - timeToImplement
+
+    UpdateExperimentBody:
+      type: object
+      properties:
+        status:
+          type: string
+        results:
+          type: string
+        learnings:
+          type: string
+        endDate:
+          type: string
+
+    GeneratedExperiment:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        difficulty:
+          type: string
+        expectedImpact:
+          type: string
+        timeToImplement:
+          type: string
+        aiReasoning:
+          type: string
+      required:
+        - title
+        - description
+        - category
+        - difficulty
+        - expectedImpact
+        - timeToImplement
+        - aiReasoning
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        platform:
+          type: string
+        type:
+          type: string
+        postedAt:
+          type: string
+        reach:
+          type: ["integer", "null"]
+        likes:
+          type: ["integer", "null"]
+        comments:
+          type: ["integer", "null"]
+        saves:
+          type: ["integer", "null"]
+        shares:
+          type: ["integer", "null"]
+        url:
+          type: ["string", "null"]
+        performanceScore:
+          type: ["number", "null"]
+        aiInsight:
+          type: ["string", "null"]
+      required:
+        - id
+        - userId
+        - platform
+        - type
+        - postedAt
+
+    CreatePostBody:
+      type: object
+      properties:
+        platform:
+          type: string
+        type:
+          type: string
+        postedAt:
+          type: string
+        reach:
+          type: integer
+        likes:
+          type: integer
+        comments:
+          type: integer
+        saves:
+          type: integer
+        shares:
+          type: integer
+        url:
+          type: string
+      required:
+        - platform
+        - type
+        - postedAt
+
+    AnalyticsOverview:
+      type: object
+      properties:
+        avgReach:
+          type: number
+        avgEngagementRate:
+          type: number
+        bestPostingTime:
+          type: string
+        topContentType:
+          type: string
+        weekOverWeekGrowth:
+          type: number
+        contentTypeBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentTypeBreakdown"
+        growthVelocity:
+          type: array
+          items:
+            $ref: "#/components/schemas/GrowthVelocityEntry"
+      required:
+        - avgReach
+        - avgEngagementRate
+        - bestPostingTime
+        - topContentType
+        - weekOverWeekGrowth
+        - contentTypeBreakdown
+        - growthVelocity
+
+    ContentTypeBreakdown:
+      type: object
+      properties:
+        type:
+          type: string
+        count:
+          type: integer
+        avgReach:
+          type: number
+        avgEngagement:
+          type: number
+      required:
+        - type
+        - count
+        - avgReach
+        - avgEngagement
+
+    GrowthVelocityEntry:
+      type: object
+      properties:
+        week:
+          type: string
+        followersGained:
+          type: integer
+        benchmarkGained:
+          type: integer
+      required:
+        - week
+        - followersGained
+        - benchmarkGained
+
+    Roadmap:
+      type: object
+      properties:
+        milestones:
+          type: array
+          items:
+            $ref: "#/components/schemas/Milestone"
+        currentPhase:
+          type: string
+        estimatedCompletion:
+          type: ["string", "null"]
+      required:
+        - milestones
+        - currentPhase
+
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - role
+        - content
+        - createdAt
+
+    SendMessageBody:
+      type: object
+      properties:
+        content:
+          type: string
+      required:
+        - content
