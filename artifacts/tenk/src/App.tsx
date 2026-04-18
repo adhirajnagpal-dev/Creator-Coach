@@ -12,7 +12,7 @@ import Onboarding from "@/pages/onboarding";
 import Dashboard from "@/pages/dashboard";
 import Roadmap from "@/pages/roadmap";
 import Experiments from "@/pages/experiments";
-import Analytics from "@/pages/analytics";
+import Progress from "@/pages/progress";
 import Coach from "@/pages/coach";
 import Settings from "@/pages/settings";
 import NotFound from "@/pages/not-found";
@@ -29,7 +29,7 @@ function Router() {
       <ProtectedRoute path="/dashboard" component={Dashboard} />
       <ProtectedRoute path="/roadmap" component={Roadmap} />
       <ProtectedRoute path="/experiments" component={Experiments} />
-      <ProtectedRoute path="/analytics" component={Analytics} />
+      <ProtectedRoute path="/progress" component={Progress} />
       <ProtectedRoute path="/coach" component={Coach} />
       <ProtectedRoute path="/settings" component={Settings} />
       <Route component={NotFound} />

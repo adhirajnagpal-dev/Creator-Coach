@@ -6,7 +6,7 @@ import {
   LayoutDashboard, 
   Map, 
   FlaskConical, 
-  BarChart3, 
+  TrendingUp,
   MessageSquare, 
   Settings,
   LogOut,
@@ -20,7 +20,7 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/roadmap", label: "Roadmap", icon: Map },
   { href: "/experiments", label: "Experiments", icon: FlaskConical },
-  { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/progress", label: "Progress", icon: TrendingUp },
   { href: "/coach", label: "AI Coach", icon: MessageSquare },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
